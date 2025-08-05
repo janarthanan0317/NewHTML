@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Animated Student Data Manager</title>
+  <style>
+    /* Import Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    /* CSS Variables for Theme */
+    :root {
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --background-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      --glass-bg: rgba(255, 255, 255, 0.15);
+      --glass-border: rgba(255, 255, 255, 0.2);
+      --text-primary: #2d3748;
+      --text-secondary: #4a5568;
+      --text-light: rgba(255, 255, 255, 0.9);
+      --shadow-light: 0 8px 32px rgba(31, 38, 135, 0.37);
+      --shadow-heavy: 0 15px 35px rgba(31, 38, 135, 0.5);
+    }
+
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--background-gradient);
+      min-height: 100vh;
+      color: var(--text-primary);
+      overflow-x: hidden;
+      position: relative;
+      animation: fadeInBody 1.2s ease-out;
+    }
+
+    /* Animated Background Particles */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 119, 198, 0.2) 0%, transparent 50%);
+      animation: particleFloat 20s ease-in-out infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeInBody {
+      from { 
+        opacity: 0; 
+        transform: translateY(30px);
+      }
+      to { 
+        opacity: 1; 
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes particleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-30px) rotate(120deg); }
+      66% { transform: translateY(-60px) rotate(240deg); }
+    }
+
+    @keyframes slideInUp {
+      0% {
+        transform: translateY(60px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideInDown {
+      0% {
+        transform: translateY(-60px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes scaleIn {
+      0% {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    @keyframes bounce {
+      0%, 20%, 53%, 80%, 100% { transform: translate3d(0,0,0); }
+      40%, 43% { transform: translate3d(0,-30px,0); }
+      70% { transform: translate3d(0,-15px,0); }
+      90% { transform: translate3d(0,-4px,0); }
+    }
+
+    /* Header Styles */
+    .header {
+      text-align: center;
+      padding: 2rem 0;
+      animation: slideInDown 1s ease-out;
+    }
+
+    .header h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.8) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .header p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      font-weight: 300;
+      opacity: 0.9;
+    }
+
+    /* Container Styles */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      animation: slideInUp 1s ease-out 0.3s both;
+    }
+
+    /* Glass Card Effect */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-light);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.6s;
+    }
+
+    .glass-card:hover::before {
+      left: 100%;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-heavy);
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    /* Form Styles */
+    .form-section {
+      animation: scaleIn 0.8s ease-out 0.5s both;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: inherit;
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255,255,255,0.6);
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: rgba(255,255,255,0.5);
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .form-group input:valid {
+      border-color: #4ade80;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.1);
+    }
+
+    /* Button Styles */
+    .btn {
+      position: relative;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: inherit;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:active::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn-primary {
+      background: var(--primary-gradient);
+      color: white;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--secondary-gradient);
+      color: white;
+      width: 100%;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(240, 147, 251, 0.4);
+    }
+
+    /* Success Message */
+    .success-message {
+      background: var(--success-gradient);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      margin: 1rem 0;
+      font-weight: 500;
+      text-align: center;
+      animation: bounce 0.6s ease-out;
+      box-shadow: 0 8px 25px rgba(79, 172, 254, 0.3);
+    }
+
+    /* Stats Section */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      animation: slideInUp 0.8s ease-out 0.7s both;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.5rem;
+      animation: pulse 2s infinite;
+    }
+
+    .stat-label {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Table Section */
+    .table-section {
+      animation: slideInUp 0.8s ease-out 0.9s both;
+    }
+
+    .table-container {
+      background: rgba(255,255,255,0.95);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-light);
+      margin-top: 2rem;
+    }
+
+    .table-header {
+      background: var(--primary-gradient);
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .table-header h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 1.25rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: rgba(102, 126, 234, 0.1);
+      color: var(--text-primary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.85rem;
+    }
+
+    tbody tr {
+      transition: all 0.3s ease;
+      animation: slideInUp 0.5s ease-out both;
+    }
+
+    tbody tr:hover {
+      background: rgba(102, 126, 234, 0.05);
+      transform: translateX(5px);
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(0,0,0,0.02);
+    }
+
+    tbody tr:nth-child(even):hover {
+      background: rgba(102, 126, 234, 0.05);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-state-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .empty-state h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .empty-state p {
+      font-size: 1rem;
+      opacity: 0.7;
+    }
+
+    /* Loading Animation */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      .glass-card {
+        padding: 1.5rem;
+        border-radius: 16px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+
+      th, td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.85rem;
+      }
+
+      .table-container {
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 500px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header h1 {
+        font-size: 2rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        padding: 0.875rem 1.5rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Focus States */
+    .btn:focus,
+    input:focus {
+      outline: 2px solid rgba(255,255,255,0.5);
+      outline-offset: 2px;
+    }
+
+    /* High Contrast Mode */
+    @media (prefers-contrast: high) {
+      .glass-card {
+        background: rgba(255,255,255,0.9);
+        border: 2px solid #000;
+      }
+      
+      .form-group input {
+        background: white;
+        color: black;
+        border: 2px solid #000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🎓 Student Data Manager</h1>
+    <p>Manage student information with style and efficiency</p>
+  </div>
+
+  <div class="container">
+    <!-- Stats Section -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-number" id="totalStudents">0</div>
+        <div class="stat-label">Total Students</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalClasses">0</div>
+        <div class="stat-label">Classes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="averageAge">0</div>
+        <div class="stat-label">Average Age</div>
+      </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="glass-card form-section">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="studentid">Student ID</label>
+          <input type="text" name="studentid" id="studentid" placeholder="Enter Student ID" required />
+        </div>
+
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" name="name" id="name" placeholder="Enter Full Name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="class">Class</label>
+          <input type="text" name="class" id="class" placeholder="Enter Class (e.g., 10A)" required />
+        </div>
+
+        <div class="form-group">
+          <label for="age">Age</label>
+          <input type="number" name="age" id="age" placeholder="Enter Age" min="1" max="99" required />
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="savestudent">
+        <span id="saveButtonText">Save Student Data</span>
+        <span id="saveButtonLoading" class="loading" style="display: none;"></span>
+      </button>
+
+      <div id="studentSaved"></div>
+
+      <button type="button" class="btn btn-secondary" id="getstudents">
+        View All Students
+      </button>
+    </div>
+
+    <!-- Table Section -->
+    <div class="table-section" id="tableSection" style="display: none;">
+      <div class="table-container">
+        <div class="table-header">
+          <h3 id="tableTitle">Student Records</h3>
+        </div>
+        <div id="showStudents">
+          <table id="studentTable">
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Age</th>
+                <th>Date Added</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody">
+              <!-- Data rows will appear here -->
+            </tbody>
+          </table>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-state-icon">📚</div>
+            <h3>No Students Yet</h3>
+            <p>Start by adding your first student above!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Student data storage
+    let students = JSON.parse(localStorage.getItem('students')) || [];
+
+    // DOM elements
+    const studentIdInput = document.getElementById('studentid');
+    const nameInput = document.getElementById('name');
+    const classInput = document.getElementById('class');
+    const ageInput = document.getElementById('age');
+    const saveButton = document.getElementById('savestudent');
+    const saveButtonText = document.getElementById('saveButtonText');
+    const saveButtonLoading = document.getElementById('saveButtonLoading');
+    const getStudentsButton = document.getElementById('getstudents');
+    const studentSavedDiv = document.getElementById('studentSaved');
+    const tableSection = document.getElementById('tableSection');
+    const studentTableBody = document.getElementById('studentTableBody');
+    const emptyState = document.getElementById('emptyState');
+    const tableTitle = document.getElementById('tableTitle');
+
+    // Stats elements
+    const totalStudentsEl = document.getElementById('totalStudents');
+    const totalClassesEl = document.getElementById('totalClasses');
+    const averageAgeEl = document.getElementById('averageAge');
+
+    // Initialize app
+    document.addEventListener('DOMContentLoaded', function() {
+      updateStats();
+      
+      // Add input validation
+      const inputs = [studentIdInput, nameInput, classInput, ageInput];
+      inputs.forEach(input => {
+        input.addEventListener('input', validateForm);
+        input.addEventListener('blur', validateInput);
+      });
+    });
+
+    // Form validation
+    function validateForm() {
+      const isValid = studentIdInput.value.trim() && 
+                     nameInput.value.trim() && 
+                     classInput.value.trim() && 
+                     ageInput.value && 
+                     parseInt(ageInput.value) > 0;
+      
+      saveButton.disabled = !isValid;
+      saveButton.style.opacity = isValid ? '1' : '0.6';
+    }
+
+    function validateInput(event) {
+      const input = event.target;
+      const value = input.value.trim();
+      
+      if (input.hasAttribute('required') && !value) {
+        input.style.borderColor = '#ef4444';
+        input.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
+      } else if (input.type === 'number' && (parseInt(value) <= 0 || parseInt(value) > 99)) {
+        input.style.borderColor = '#ef4444';
+        input.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
+      } else {
+        input.style.borderColor = '#4ade80';
+        input.style.boxShadow = '0 0 0 3px rgba(74, 222, 128, 0.1)';
+      }
+    }
+
+    // Save student data
+    saveButton.addEventListener('click', function() {
+      const studentId = studentIdInput.value.trim();
+      const name = nameInput.value.trim();
+      const className = classInput.value.trim();
+      const age = parseInt(ageInput.value);
+
+      // Validation
+      if (!studentId || !name || !className || !age || age <= 0) {
+        showMessage('Please fill all fields correctly!', 'error');
+        return;
+      }
+
+      // Check for duplicate student ID
+      if (students.some(student => student.studentId === studentId)) {
+        showMessage('Student ID already exists!', 'error');
+        return;
+      }
+
+      // Show loading
+      saveButtonText.style.display = 'none';
+      saveButtonLoading.style.display = 'inline-block';
+      saveButton.disabled = true;
+
+      // Simulate API call delay
+      setTimeout(() => {
+        const newStudent = {
+          id: Date.now().toString(),
+          studentId: studentId,
+          name: name,
+          className: className,
+          age: age,
+          dateAdded: new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+          })
+        };
+
+        students.push(newStudent);
+        localStorage.setItem('students', JSON.stringify(students));
+
+        // Reset form
+        studentIdInput.value = '';
+        nameInput.value = '';
+        classInput.value = '';
+        ageInput.value = '';
+
+        // Reset input styles
+        const inputs = [studentIdInput, nameInput, classInput, ageInput];
+        inputs.forEach(input => {
+          input.style.borderColor = 'rgba(255,255,255,0.2)';
+          input.style.boxShadow = 'none';
+        });
+
+        // Hide loading
+        saveButtonText.style.display = 'inline';
+        saveButtonLoading.style.display = 'none';
+        saveButton.disabled = false;
+
+        showMessage('Student added successfully! 🎉', 'success');
+        updateStats();
+        
+        // Update table if visible
+        if (tableSection.style.display !== 'none') {
+          displayStudents();
+        }
+      }, 1000);
+    });
+
+    // View students
+    getStudentsButton.addEventListener('click', function() {
+      if (tableSection.style.display === 'none') {
+        tableSection.style.display = 'block';
+        getStudentsButton.textContent = 'Hide Students';
+        displayStudents();
+        
+        // Smooth scroll to table
+        setTimeout(() => {
+          tableSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+      } else {
+        tableSection.style.display = 'none';
+        getStudentsButton.textContent = 'View All Students';
+      }
+    });
+
+    // Display students in table
+    function displayStudents() {
+      if (students.length === 0) {
+        studentTableBody.style.display = 'none';
+        emptyState.style.display = 'block';
+        tableTitle.textContent = 'No Students Found';
+        return;
+      }
+
+      studentTableBody.style.display = 'table-row-group';
+      emptyState.style.display = 'none';
+      tableTitle.textContent = `Student Records (${students.length})`;
+
+      studentTableBody.innerHTML = '';
+      
+      students.forEach((student, index) => {
+        const row = document.createElement('tr');
+        row.style.animationDelay = `${index * 0.1}s`;
+        
+        row.innerHTML = `
+          <td><strong>${student.studentId}</strong></td>
+          <td>${student.name}</td>
+          <td><span style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem;">${student.className}</span></td>
+          <td>${student.age}</td>
+          <td>${student.dateAdded}</td>
+        `;
+        
+        studentTableBody.appendChild(row);
+      });
+    }
+
+    // Update statistics
+    function updateStats() {
+      const totalStudents = students.length;
+      const uniqueClasses = new Set(students.map(s => s.className)).size;
+      const averageAge = totalStudents > 0 ? 
+        Math.round(students.reduce((sum, s) => sum + s.age, 0) / totalStudents) : 0;
+
+      // Animate counter updates
+      animateCounter(totalStudentsEl, parseInt(totalStudentsEl.textContent), totalStudents);
+      animateCounter(totalClassesEl, parseInt(totalClassesEl.textContent), uniqueClasses);
+      animateCounter(averageAgeEl, parseInt(averageAgeEl.textContent), averageAge);
+    }
+
+    // Animate counter
+    function animateCounter(element, start, end) {
+      const duration = 1000;
+      const startTime = performance.now();
+      
+      function updateCounter(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        
+        const current = Math.round(start + (end - start) * easeOutCubic(progress));
+        element.textContent = current;
+        
+        if (progress < 1) {
+          requestAnimationFrame(updateCounter);
+        }
+      }
+      
+      requestAnimationFrame(updateCounter);
+    }
+
+    // Easing function
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    // Show message
+    function showMessage(message, type) {
+      studentSavedDiv.innerHTML = `<div class="success-message" style="background: ${type === 'error' ? 'linear-gradient(135deg, #ff6b6b, #ee5a24)' : 'var(--success-gradient)'}">${message}</div>`;
+      
+      setTimeout(() => {
+        studentSavedDiv.innerHTML = '';
+      }, 4000);
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(event) {
+      if (event.ctrlKey || event.metaKey) {
+        switch(event.key) {
+          case 's':
+            event.preventDefault();
+            saveButton.click();
+            break;
+          case 'v':
+            event.preventDefault();
+            getStudentsButton.click();
+            break;
+        }
+      }
+    });
+
+    // Add some interactive effects
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-8px) scale(1.02)';
+      });
+      
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+      });
+    });
+
+    // Initialize form validation
+    validateForm();
+  </script>
+</body>
+</html>
